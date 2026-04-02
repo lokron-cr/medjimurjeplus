@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Krešimir Najman</title>
+  <style>
+    :root {
+      --red: #d71920;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .top-note {
+      background: #111827;
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: #111;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #374151;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+    }
+
+    article {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .hero {
+      height: 420px;
+      background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+      display: flex;
+      align-items: end;
+      justify-content: start;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "FOTO ILUSTRACIJA";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(17,24,39,0.8);
+      color: white;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero-text {
+      width: 100%;
+      padding: 28px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.05));
+      color: white;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      line-height: 1.5;
+      opacity: 0.95;
+      max-width: 850px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .warning-box {
+      margin: 20px 28px 0;
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 28px;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .content p {
+      margin: 0 0 22px;
+    }
+
+    .quote {
+      border-left: 4px solid var(--red);
+      padding: 12px 18px;
+      background: #f9fafb;
+      margin: 28px 0;
+      font-size: 24px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      padding: 20px;
+    }
+
+    .side-card h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    .mini-story {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .mini-story:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 26px auto 50px;
+      padding: 0 20px;
+      color: #6b7280;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .container { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+      .hero { height: 320px; }
+      .content { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">OGROMAN ULOV U PRELOGU</div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">Međimurje<span>Plus</span></div>
+      <nav>
+        <div>Vijesti</div>
+        <div>Sport</div>
+        <div>Zanimljivosti</div>
+        <div>Lokalno</div>
+        <div>Kontakt</div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <div class="hero" style="background:none; padding:0; height:auto; display:block;">
+        <img src="https://imgur.com/TDCglHk.jpg" alt="Krešimir Najman štuka" style="width:100%; height:auto; display:block;">
+        <div class="hero-text" style="position:relative; margin-top:-120px;">
+          <div class="badge">Zanimljivosti</div>
+          <h1>Nikad veću štuku nije ulovio: borba trajala pet minuta, a zagrizla je na “miša”</h1>
+          <div class="subtitle">Krešimir Najman zabilježio je ulov koji će dugo pamtiti. Iskusni ribolovci kažu da se ovakvi trenuci ne događaju često, a fotografija je brzo privukla pažnju prijatelja i lokalnih zaljubljenika u ribolov.</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div><strong>Autor:</strong> Redakcija MeđimurjePlus</div>
+        <div><strong>Objavljeno:</strong> 1. travnja 2026. u 20:30</div>
+        <div><strong>Lokacija:</strong> Preloško područje</div>
+      </div>
+
+      <div class="warning-box">
+        
+      </div>
+
+      <div class="content">
+        <p>S početkom proljetne ribolovne sezone, Krešimir Najman doživio je ulov kakav se pamti godinama. Na lokalnoj vodi uspio je izvući štuku impresivne veličine, a kako kaže, sve se odigralo vrlo brzo.</p>
+
+        <div class="quote">“Odmah sam osjetio da je riječ o ozbiljnoj ribi. Borba nije trajala dugo, možda pet minuta, ali bila je izuzetno snažna.”</div>
+
+        <p>Prema njegovim riječima, riba je zagrizla na mamac u obliku miša, što je cijelom događaju dalo dodatnu dozu zanimljivosti. Iako je već imao nekoliko zapaženih ulova, ovakav primjerak još nije izvukao.</p>
+
+        <p>Najman ističe da je strpljenje bilo ključno, ali i pravi trenutak. U ribolovu često odlučuju sitnice, a ovaj put sve se posložilo gotovo idealno. Fotografija ulova ubrzo je završila među prijateljima i izazvala niz reakcija.</p>
+
+        <p>Iskusniji ribolovci napominju da prvi dani nakon određenih sezonskih ograničenja često znaju donijeti iznenađenja, no ovakav ulov svakako spada među one o kojima se priča dugo nakon povratka kući.</p>
+      </div>
+    </article>
+
+    <aside>
+      <div class="side-card">
+        <h3>Najčitanije</h3>
+        <div class="mini-story">FOTO: Neobičan prizor na sjeveru Hrvatske izazvao lavinu komentara</div>
+        <div class="mini-story">Poznati kuhar otkrio trik za savršeno pečeni krumpir</div>
+        <div class="mini-story">Velik interes za proljetne sajmove i događanja u regiji</div>
+        <div class="mini-story">Ribiči otkrivaju koji su mamci ove sezone najuspješniji</div>
+      </div>
+
+      <div class="side-card">
+        <h3>O stranici</h3>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#4b5563;">Ovo je samostalni HTML predložak inspiriran općim izgledom news portala, ali bez kopiranja identiteta stvarnog medija. Možeš promijeniti naslov, autora, datum, boje i tekst članka.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Demo portal predložak za humor i internu upotrebu. Nemoj ga predstavljati kao stvarni objavljeni članak.
+  </footer>
+</body>
+</html>
